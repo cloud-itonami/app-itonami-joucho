@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-joucho-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiJoucho",
+  "ontologySha256": "d6580bc097259e9dc82b77e8871848d9fa8600ade15dc4a369f34159227df562",
+  "ontologyMetadataSha256": "44b18e21de3027005fb90d9b50dd2306d7876121623af5895a544a13dbd27ee9",
+  "sdkTreeSha256": "dc4f2129afc182b3051d823070fe9e2abd4963ff375044199a1461457aa7bc29",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "68c1360c436014948f81db102f5101b4b2460885596289dc1ce3b4402aa03dcf"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "d1b05ab7d35a1dab924e7510bad93cb78b99d5e118d80778e233e9b4e6b67974"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "bd7bef9fb96432f7bc5ed9ef5d7ef3a8bbf4e5b785d35bdb0d1240e9bbcc9f1b"
+    },
+    {
+      "path": "sdk/ontology/actions/deriveWellBecomingSignal.ts",
+      "sha256": "207dd1bf4d1dc8173e78628a2b4bdd264304104751907d99c00117f4feb95cbe"
+    },
+    {
+      "path": "sdk/ontology/actions/enforceGovernanceBoundary.ts",
+      "sha256": "3d1074beccfc5cf3524ef1e81c52a07480c56ba69e4b8ca31f1f632ebf2edc09"
+    },
+    {
+      "path": "sdk/ontology/actions/flagSignalForReview.ts",
+      "sha256": "49c167c7ca6f1c9fee22f6d5d316b34fc562193b2c573cbf91039def820f36f0"
+    },
+    {
+      "path": "sdk/ontology/actions/registerSubjectPlace.ts",
+      "sha256": "d9dcc09d2877d5bd8ce13eedba75d6a624025b75248a97f64dbc4117db4b0738"
+    },
+    {
+      "path": "sdk/ontology/actions/renewActorIdentity.ts",
+      "sha256": "451b9b5991f13bee2af3a46b60acb072d024ee530b55e16ba230df6e28ccc359"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "7c12544ae58a3a7d1dbd1913528e124ef86f6555c6acf9830f018604bedb464f"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c66af7d43bf2dfef3b96377fe719ebf45c5faf59088ab051e1bc3f0ac25a87b5"
+    },
+    {
+      "path": "sdk/ontology/objects/JouchoActorIdentity.ts",
+      "sha256": "3955102302da97a4094713851ca66098542d0ab5504919fc95ebac0c1aae7d45"
+    },
+    {
+      "path": "sdk/ontology/objects/SubjectMeal.ts",
+      "sha256": "031dba1d6c544944545bcafc98619903ff014be808111f4c765c373b09a00973"
+    },
+    {
+      "path": "sdk/ontology/objects/SubjectPlace.ts",
+      "sha256": "3ceba094ef326c1acd1bae585486764cda4135db077220b8a39a4172464d6d1d"
+    },
+    {
+      "path": "sdk/ontology/objects/SubjectProduct.ts",
+      "sha256": "6559531226516631fbef96c2cca5a8f84bd8068fd5647176a08cb8ab86f9df5c"
+    },
+    {
+      "path": "sdk/ontology/objects/TamakiGovernanceBoundary.ts",
+      "sha256": "dfd3e134f9bb1056b9aa3becbe1adef050cf7bc380439b17ce299930b6df2346"
+    },
+    {
+      "path": "sdk/ontology/objects/WellBeingSignal.ts",
+      "sha256": "5e0b077392dda70d92a8b2c6c93e240bc2114c69f3519eea26f92ef23096b4db"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
