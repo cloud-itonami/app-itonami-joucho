@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerSubjectPlace {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace registerSubjectPlace {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -35,26 +47,20 @@ export namespace registerSubjectPlace {
       nullable: false;
       type: 'string';
     };
-    isRegistered: {
-      displayName: 'IsRegistered';
+    observationActive: {
+      displayName: 'ObservationActive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    latitude: {
-      displayName: 'Latitude';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    longitude: {
-      displayName: 'Longitude';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    placeId: {
-      displayName: 'PlaceId';
+    placeCategory: {
+      displayName: 'PlaceCategory';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -65,14 +71,14 @@ export namespace registerSubjectPlace {
       nullable: false;
       type: 'string';
     };
-    placeType: {
-      displayName: 'PlaceType';
+    registrationTimestamp: {
+      displayName: 'RegistrationTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
-    signalId: {
-      displayName: 'SignalId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,30 +98,32 @@ export namespace registerSubjectPlace {
   };
 
   /**
-   * Registers a new place as an observable subject for Joucho Well-Becoming signal derivation.
+   * Registers a new place for Well-Becoming signal observation by Joucho.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isRegistered?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly observationActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly latitude: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly longitude?: ActionParam.PrimitiveType<'double'> | null;
-
-    readonly placeId: ActionParam.PrimitiveType<'string'>;
+    readonly placeCategory: ActionParam.PrimitiveType<'string'>;
 
     readonly placeName: ActionParam.PrimitiveType<'string'>;
 
-    readonly placeType: ActionParam.PrimitiveType<'string'>;
+    readonly registrationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly signalId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace registerSubjectPlace {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new place as an observable subject for Joucho Well-Becoming signal derivation.
+     * Registers a new place for Well-Becoming signal observation by Joucho.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerSubjectPlace.Params,
@@ -140,30 +148,31 @@ export namespace registerSubjectPlace {
 }
 
 /**
- * Registers a new place as an observable subject for Joucho Well-Becoming signal derivation.
+ * Registers a new place for Well-Becoming signal observation by Joucho.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isRegistered]
- * @param {ActionParam.PrimitiveType<"double">} latitude
- * @param {ActionParam.PrimitiveType<"double">} [longitude]
- * @param {ActionParam.PrimitiveType<"string">} placeId
+ * @param {ActionParam.PrimitiveType<"boolean">} [observationActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} placeCategory
  * @param {ActionParam.PrimitiveType<"string">} placeName
- * @param {ActionParam.PrimitiveType<"string">} placeType
- * @param {ActionParam.PrimitiveType<"string">} [signalId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registrationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerSubjectPlace extends ActionDefinition<registerSubjectPlace.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerSubjectPlace';
-    description: 'Registers a new place as an observable subject for Joucho Well-Becoming signal derivation.';
+    description: 'Registers a new place for Well-Becoming signal observation by Joucho.';
     displayName: 'Register Subject Place';
     modifiedEntities: {
       SubjectPlace: {

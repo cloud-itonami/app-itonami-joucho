@@ -17,25 +17,32 @@ import type {
 
 export namespace SubjectMeal {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'cuisineType'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSeasonal'
-    | 'mealId'
+    | 'mealCategory'
     | 'mealName'
-    | 'servedAt'
-    | 'servingCount'
-    | 'signalId'
+    | 'observationActive'
+    | 'ontologyVerificationState'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly mealsObserved: $SingleLinkAccessor<WellBeingSignal>;
+    readonly derivedSignals: WellBeingSignal.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,15 +52,15 @@ export namespace SubjectMeal {
     /**
      *   property status: active
      *
-     *   display name: 'CuisineType'
-     */
-    readonly cuisineType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,15 +76,9 @@ export namespace SubjectMeal {
     /**
      *   property status: active
      *
-     *   display name: 'IsSeasonal'
+     *   display name: 'MealCategory'
      */
-    readonly isSeasonal: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'MealId'
-     */
-    readonly mealId: $PropType['string'];
+    readonly mealCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +88,27 @@ export namespace SubjectMeal {
     /**
      *   property status: active
      *
-     *   display name: 'ServedAt'
+     *   display name: 'ObservationActive'
      */
-    readonly servedAt: $PropType['timestamp'] | undefined;
+    readonly observationActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServingCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly servingCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignalId'
+     *   display name: 'RegistrationTimestamp'
      */
-    readonly signalId: $PropType['string'] | undefined;
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +142,16 @@ export interface SubjectMeal extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SubjectMeal';
-  primaryKeyApiName: 'mealId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SubjectMeal.ObjectSet;
     props: SubjectMeal.Props;
     linksType: SubjectMeal.Links;
     strictProps: SubjectMeal.StrictProps;
-    requiredProps: 'mealId';
+    requiredProps: 'entityId';
     apiName: 'SubjectMeal';
-    description: 'A meal or food event observed by Joucho for Well-Becoming signal derivation. Meals are advisory subjects, not governance targets.';
+    description: 'A registered meal or food service event under observation by Joucho for Well-Becoming signal derivation.';
     displayName: 'Subject Meal';
     icon: {
       type: 'blueprint';
@@ -153,18 +160,24 @@ export interface SubjectMeal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      mealsObserved: $ObjectMetadata.Link<WellBeingSignal, false>;
+      derivedSignals: $ObjectMetadata.Link<WellBeingSignal, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'mealId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,15 +187,15 @@ export interface SubjectMeal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CuisineType'
-       */
-      cuisineType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,15 +211,9 @@ export interface SubjectMeal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSeasonal'
+       *   display name: 'MealCategory'
        */
-      isSeasonal: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'MealId'
-       */
-      mealId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mealCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +223,27 @@ export interface SubjectMeal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ServedAt'
+       *   display name: 'ObservationActive'
        */
-      servedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      observationActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServingCount'
+       *   display name: 'OntologyVerificationState'
        */
-      servingCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignalId'
+       *   display name: 'RegistrationTimestamp'
        */
-      signalId: $PropertyDef<'string', 'nullable', 'single'>;
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +259,7 @@ export interface SubjectMeal extends $ObjectTypeDefinition {
     };
     rid: 'ri.SubjectMeal';
     status: 'ACTIVE';
-    titleProperty: 'mealId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +269,7 @@ export const SubjectMeal = {
   type: 'object',
   apiName: 'SubjectMeal',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'mealId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SubjectMeal',

@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-joucho")
   (:iri-base "https://itonami.cloud/ns/joucho-well-becoming-signals#")
-
-  (class :joucho-well-becoming-signals/WellBeingSignal
-    (:extends [:kotoba/Resource])
-    (:implements [:joucho-well-becoming-signals/DomainGovernedArtifact])
-    (:primary-key :joucho-well-becoming-signals/signalId)
-    (:required [:joucho-well-becoming-signals/signalId :joucho-well-becoming-signals/signalCategory :joucho-well-becoming-signals/observationText :joucho-well-becoming-signals/confidenceLevel :joucho-well-becoming-signals/isReviewable :joucho-well-becoming-signals/derivedAt])
-    (:invariant "isReviewable must always be true for any signal not yet reviewed; no signal may be linked to a governance boundary of type 'human' or 'counc")
-    (:meaning "Enforces that all Well-Becoming signals remain reviewable evidence and are never used as scores of persons, adherent ranks, or access/benefi"))
-
-  (class :joucho-well-becoming-signals/SubjectPlace
-    (:extends [:kotoba/Resource])
-    (:implements [:joucho-well-becoming-signals/DomainGovernedArtifact])
-    (:primary-key :joucho-well-becoming-signals/placeId)
-    (:required [:joucho-well-becoming-signals/placeId :joucho-well-becoming-signals/placeName :joucho-well-becoming-signals/placeType :joucho-well-becoming-signals/latitude :joucho-well-becoming-signals/longitude :joucho-well-becoming-signals/isRegistered :joucho-well-becoming-signals/signalId])
-    (:invariant "signalCategory must be one of: place, meal, product, building, service; no signal may target a person or adherent entity.")
-    (:meaning "Defines the permissible observation subjects for Joucho signals: places, meals, products, buildings, and services."))
-
-  (class :joucho-well-becoming-signals/SubjectMeal
-    (:extends [:kotoba/Resource])
-    (:implements [:joucho-well-becoming-signals/DomainGovernedArtifact])
-    (:primary-key :joucho-well-becoming-signals/mealId)
-    (:required [:joucho-well-becoming-signals/mealId :joucho-well-becoming-signals/mealName :joucho-well-becoming-signals/cuisineType :joucho-well-becoming-signals/servingCount :joucho-well-becoming-signals/isSeasonal :joucho-well-becoming-signals/servedAt :joucho-well-becoming-signals/signalId])
-    (:invariant "isAdjudicator must always be false; actorRole must match the canonical signal-producing organ description.")
-    (:meaning "Ensures Joucho's actor identity always reflects its role as a signal-producing organ, never as an adjudicator or authority."))
-
-  (class :joucho-well-becoming-signals/SubjectProduct
-    (:extends [:kotoba/Resource])
-    (:implements [:joucho-well-becoming-signals/DomainGovernedArtifact])
-    (:primary-key :joucho-well-becoming-signals/productId)
-    (:required [:joucho-well-becoming-signals/productId :joucho-well-becoming-signals/productName :joucho-well-becoming-signals/productCategory :joucho-well-becoming-signals/unitPrice :joucho-well-becoming-signals/isPerishable :joucho-well-becoming-signals/lastObservedAt :joucho-well-becoming-signals/signalId])
-    (:invariant "isEnforced must be true on at least one boundary linked to each signal before that signal is exported outside the Tamaki organism.")
-    (:meaning "Guarantees that governance boundaries are enforced before any signal reaches downstream consumers."))
-
-  (class :joucho-well-becoming-signals/TamakiGovernanceBoundary
-    (:extends [:kotoba/Resource])
-    (:implements [:joucho-well-becoming-signals/DomainGovernedArtifact])
-    (:primary-key :joucho-well-becoming-signals/boundaryId)
-    (:required [:joucho-well-becoming-signals/boundaryId :joucho-well-becoming-signals/boundaryName :joucho-well-becoming-signals/boundaryType :joucho-well-becoming-signals/isEnforced :joucho-well-becoming-signals/enforcedSince :joucho-well-becoming-signals/signalId])
-    (:invariant "Every WellBeingSignal must be linked to at least one TamakiGovernanceBoundary; no signal may exist outside the Tamaki governance envelope.")
-    (:meaning "Establishes that all Joucho artifacts exist within and are governed by the Tamaki artificial organism's human, council, capability, and audi"))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :joucho-well-becoming-signals/JouchoActorIdentity
     (:extends [:kotoba/Resource])
-    (:implements [:joucho-well-becoming-signals/DomainGovernedArtifact])
-    (:primary-key :joucho-well-becoming-signals/actorId)
-    (:required [:joucho-well-becoming-signals/actorId :joucho-well-becoming-signals/actorRole :joucho-well-becoming-signals/isAdjudicator :joucho-well-becoming-signals/registeredAt :joucho-well-becoming-signals/contractVersion :joucho-well-becoming-signals/signalId])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :joucho-well-becoming-signals/entityId)
+    (:required [:joucho-well-becoming-signals/entityId :joucho-well-becoming-signals/didIdentifier :joucho-well-becoming-signals/registrationTimestamp :joucho-well-becoming-signals/renewalCount :joucho-well-becoming-signals/identityActive])
+    (:invariant "isAdvisoryOnly must always be true on every WellBeingSignal instance")
+    (:meaning "Enforces that Well-Becoming signals are advisory evidence and never constitute scores of persons, adherent ranks, access decisions, or benef"))
+
+  (class :joucho-well-becoming-signals/SubjectPlace
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :joucho-well-becoming-signals/entityId)
+    (:required [:joucho-well-becoming-signals/entityId :joucho-well-becoming-signals/placeName :joucho-well-becoming-signals/placeCategory :joucho-well-becoming-signals/registrationTimestamp :joucho-well-becoming-signals/observationActive])
+    (:invariant "didIdentifier must match the canonical pattern did:web:etzhayyim.com:actor:joucho")
+    (:meaning "Guarantees that the Joucho actor identity remains stable and non-transferable within the Tamaki organism."))
+
+  (class :joucho-well-becoming-signals/SubjectMeal
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :joucho-well-becoming-signals/entityId)
+    (:required [:joucho-well-becoming-signals/entityId :joucho-well-becoming-signals/mealName :joucho-well-becoming-signals/mealCategory :joucho-well-becoming-signals/registrationTimestamp :joucho-well-becoming-signals/observationActive])
+    (:invariant "egressPermitted must be false unless explicitly authorized by a higher governance boundary")
+    (:meaning "Ensures all external effects of derived signals remain behind human, council, capability, and audit boundaries."))
+
+  (class :joucho-well-becoming-signals/SubjectProduct
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :joucho-well-becoming-signals/entityId)
+    (:required [:joucho-well-becoming-signals/entityId :joucho-well-becoming-signals/productName :joucho-well-becoming-signals/productCategory :joucho-well-becoming-signals/registrationTimestamp :joucho-well-becoming-signals/observationActive])
+    (:invariant "observationActive must be true before any WellBeingSignal can be derived for the subject")
+    (:meaning "Validates that all subject entities (places, meals, products) are fully registered before signal derivation begins."))
+
+  (class :joucho-well-becoming-signals/WellBeingSignal
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :joucho-well-becoming-signals/entityId)
+    (:required [:joucho-well-becoming-signals/entityId :joucho-well-becoming-signals/signalScore :joucho-well-becoming-signals/signalTimestamp :joucho-well-becoming-signals/reviewStatus :joucho-well-becoming-signals/isAdvisoryOnly])
+    (:invariant "validationDigest must be a valid SHA-256 hex string on every TamakiGovernanceBoundary")
+    (:meaning "Binds the validation phase to the execution phase via a cryptographic digest to prevent unauthorized signal escalation."))
+
+  (class :joucho-well-becoming-signals/TamakiGovernanceBoundary
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :joucho-well-becoming-signals/entityId)
+    (:required [:joucho-well-becoming-signals/entityId :joucho-well-becoming-signals/boundaryType :joucho-well-becoming-signals/enforcementTimestamp :joucho-well-becoming-signals/statusLabel])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "The stable actor identity record for Joucho, anchored to its DID. Joucho is a signal-producing organ, not an independent adjudicator or authority."))
+    (:meaning "A governance boundary record enforcing that Joucho signals remain reviewable evidence and never become authority decisions."))
 
-  (relation :joucho-well-becoming-signals/observedAtPlace
-    (:from :joucho-well-becoming-signals/WellBeingSignal)
-    (:to :joucho-well-becoming-signals/SubjectPlace)
-    (:foreign-key :joucho-well-becoming-signals/signalId))
+  (relation :joucho-well-becoming-signals/subjectPlaceSignal
+    (:from :joucho-well-becoming-signals/SubjectPlace)
+    (:to :joucho-well-becoming-signals/WellBeingSignal)
+    (:foreign-key :joucho-well-becoming-signals/entityId))
 
-  (relation :joucho-well-becoming-signals/observedAtMeal
-    (:from :joucho-well-becoming-signals/WellBeingSignal)
-    (:to :joucho-well-becoming-signals/SubjectMeal)
-    (:foreign-key :joucho-well-becoming-signals/signalId))
+  (relation :joucho-well-becoming-signals/subjectMealSignal
+    (:from :joucho-well-becoming-signals/SubjectMeal)
+    (:to :joucho-well-becoming-signals/WellBeingSignal)
+    (:foreign-key :joucho-well-becoming-signals/entityId))
 
-  (relation :joucho-well-becoming-signals/observedAtProduct
-    (:from :joucho-well-becoming-signals/WellBeingSignal)
-    (:to :joucho-well-becoming-signals/SubjectProduct)
-    (:foreign-key :joucho-well-becoming-signals/signalId))
+  (relation :joucho-well-becoming-signals/subjectProductSignal
+    (:from :joucho-well-becoming-signals/SubjectProduct)
+    (:to :joucho-well-becoming-signals/WellBeingSignal)
+    (:foreign-key :joucho-well-becoming-signals/entityId))
 
-  (relation :joucho-well-becoming-signals/governedByBoundary
-    (:from :joucho-well-becoming-signals/WellBeingSignal)
-    (:to :joucho-well-becoming-signals/TamakiGovernanceBoundary)
-    (:foreign-key :joucho-well-becoming-signals/signalId))
+  (relation :joucho-well-becoming-signals/actorIdentitySignal
+    (:from :joucho-well-becoming-signals/JouchoActorIdentity)
+    (:to :joucho-well-becoming-signals/WellBeingSignal)
+    (:foreign-key :joucho-well-becoming-signals/entityId))
 
-  (relation :joucho-well-becoming-signals/issuedByActor
-    (:from :joucho-well-becoming-signals/WellBeingSignal)
-    (:to :joucho-well-becoming-signals/JouchoActorIdentity)
-    (:foreign-key :joucho-well-becoming-signals/signalId))
+  (relation :joucho-well-becoming-signals/governanceBoundarySignal
+    (:from :joucho-well-becoming-signals/TamakiGovernanceBoundary)
+    (:to :joucho-well-becoming-signals/WellBeingSignal)
+    (:foreign-key :joucho-well-becoming-signals/entityId))
 
-  (action :joucho-well-becoming-signals/derive-well-becoming-signal
-    (:target :joucho-well-becoming-signals/WellBeingSignal)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Creates a new advisory Well-Becoming signal about a subject place, meal, product, or service. The signal is reviewable evidence and must never become a score of a person or a gover"))
+  (cross-relation :joucho-well-becoming-signals/jouchoWellBecomingSignalsToRepositoryAnchor
+    (:from :joucho-well-becoming-signals/JouchoActorIdentity)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :joucho-well-becoming-signals/repositoryAnchorId))
 
-  (action :joucho-well-becoming-signals/flag-signal-for-review
-    (:target :joucho-well-becoming-signals/WellBeingSignal)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Marks an existing Well-Becoming signal as requiring human review before any downstream consideration, reinforcing the reviewable-evidence invariant."))
+  (cross-relation :joucho-well-becoming-signals/jouchoWellBecomingSignalsToCanonicalParent
+    (:from :joucho-well-becoming-signals/JouchoActorIdentity)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :joucho-well-becoming-signals/canonicalTargetId))
 
   (action :joucho-well-becoming-signals/register-subject-place
     (:target :joucho-well-becoming-signals/SubjectPlace)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new place as an observable subject for Joucho Well-Becoming signal derivation."))
+    (:meaning "Registers a new place for Well-Becoming signal observation by Joucho."))
+
+  (action :joucho-well-becoming-signals/derive-well-becoming-signal
+    (:target :joucho-well-becoming-signals/WellBeingSignal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Derives an advisory Well-Becoming observation signal about a subject entity."))
+
+  (action :joucho-well-becoming-signals/flag-signal-for-review
+    (:target :joucho-well-becoming-signals/WellBeingSignal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a derived signal for human review before any downstream consideration."))
 
   (action :joucho-well-becoming-signals/enforce-governance-boundary
     (:target :joucho-well-becoming-signals/TamakiGovernanceBoundary)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Activates or updates enforcement of a Tamaki governance boundary to prevent signal misuse as scores of persons, adherent ranks, or access/benefit decisions."))
+    (:meaning "Applies or updates a governance boundary enforcement on derived signals."))
 
   (action :joucho-well-becoming-signals/renew-actor-identity
     (:target :joucho-well-becoming-signals/JouchoActorIdentity)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Renews or updates the stable DID-based actor identity record for Joucho, confirming continued signal-producing role within the Tamaki organism."))
+    (:meaning "Renews the DID-based actor identity to maintain signal provenance validity."))
 
 )

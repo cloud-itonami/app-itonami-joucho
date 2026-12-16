@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deriveWellBecomingSignal {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    confidenceLevel: {
-      displayName: 'ConfidenceLevel';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,17 +23,17 @@ export namespace deriveWellBecomingSignal {
       nullable: false;
       type: 'timestamp';
     };
-    derivedAt: {
-      displayName: 'DerivedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,29 +47,41 @@ export namespace deriveWellBecomingSignal {
       nullable: false;
       type: 'string';
     };
-    isReviewable: {
-      displayName: 'IsReviewable';
+    isAdvisoryOnly: {
+      displayName: 'IsAdvisoryOnly';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    observationText: {
-      displayName: 'ObservationText';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewStatus: {
+      displayName: 'ReviewStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    signalCategory: {
-      displayName: 'SignalCategory';
+    signalScore: {
+      displayName: 'SignalScore';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'double';
     };
-    signalId: {
-      displayName: 'SignalId';
+    signalTimestamp: {
+      displayName: 'SignalTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +98,32 @@ export namespace deriveWellBecomingSignal {
   };
 
   /**
-   * Creates a new advisory Well-Becoming signal about a subject place, meal, product, or service. The signal is reviewable evidence and must never become a score of a person or a gover
+   * Derives an advisory Well-Becoming observation signal about a subject entity.
    */
   export interface Params {
-    readonly confidenceLevel: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly derivedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isReviewable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isAdvisoryOnly?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly observationText: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly signalCategory: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly signalId: ActionParam.PrimitiveType<'string'>;
+    readonly reviewStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly signalScore: ActionParam.PrimitiveType<'double'>;
+
+    readonly signalTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace deriveWellBecomingSignal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new advisory Well-Becoming signal about a subject place, meal, product, or service. The signal is reviewable evidence and must never become a score of a person or a gover
+     * Derives an advisory Well-Becoming observation signal about a subject entity.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deriveWellBecomingSignal.Params,
@@ -132,29 +148,31 @@ export namespace deriveWellBecomingSignal {
 }
 
 /**
- * Creates a new advisory Well-Becoming signal about a subject place, meal, product, or service. The signal is reviewable evidence and must never become a score of a person or a gover
+ * Derives an advisory Well-Becoming observation signal about a subject entity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} confidenceLevel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [derivedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isReviewable]
- * @param {ActionParam.PrimitiveType<"string">} observationText
- * @param {ActionParam.PrimitiveType<"string">} signalCategory
- * @param {ActionParam.PrimitiveType<"string">} signalId
+ * @param {ActionParam.PrimitiveType<"boolean">} [isAdvisoryOnly]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} reviewStatus
+ * @param {ActionParam.PrimitiveType<"double">} signalScore
+ * @param {ActionParam.PrimitiveType<"timestamp">} signalTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deriveWellBecomingSignal extends ActionDefinition<deriveWellBecomingSignal.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deriveWellBecomingSignal';
-    description: 'Creates a new advisory Well-Becoming signal about a subject place, meal, product, or service. The signal is reviewable evidence and must never become a score of a person or a gover';
+    description: 'Derives an advisory Well-Becoming observation signal about a subject entity.';
     displayName: 'Derive Well-Becoming Signal';
     modifiedEntities: {
       WellBeingSignal: {

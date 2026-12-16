@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,74 +34,117 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-joucho under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objWellBeingSignal = defineObject({
-  apiName: "WellBeingSignal",
-  displayName: "Well-Becoming Signal",
-  pluralDisplayName: "Well-Becoming Signals",
-  description: "An advisory observation derived by Joucho about a subject's Well-Becoming experience. Signals are reviewable evidence and must never become a score of a person, an adherent rank, o",
-  primaryKeyPropertyApiName: "signalId",
-  titlePropertyApiName: "signalId",
+export const objJouchoActorIdentity = defineObject({
+  apiName: "JouchoActorIdentity",
+  displayName: "Joucho Actor Identity",
+  pluralDisplayName: "Joucho Actor Identitys",
+  description: "Stable DID-based identity record for the Joucho actor within the Tamaki organism, anchoring all derived signal provenance.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    signalId: str(),
-    signalCategory: str(),
-    observationText: str(),
-    confidenceLevel: dbl(),
-    isReviewable: bool(),
-    derivedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    didIdentifier: str(),
+    registrationTimestamp: ts(),
+    renewalCount: int(),
+    identityActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,22 +154,23 @@ export const objSubjectPlace = defineObject({
   apiName: "SubjectPlace",
   displayName: "Subject Place",
   pluralDisplayName: "Subject Places",
-  description: "A geographic or built location that serves as the subject of a Well-Becoming signal. Places are observed, never adjudicated by Joucho.",
-  primaryKeyPropertyApiName: "placeId",
-  titlePropertyApiName: "placeId",
+  description: "A registered place (building, venue, or geographic location) under observation by Joucho for Well-Becoming signal derivation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    placeId: str(),
+    entityId: str(),
     placeName: str(),
-    placeType: str(),
-    latitude: dbl(),
-    longitude: dbl(),
-    isRegistered: bool(),
-    signalId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    placeCategory: str(),
+    registrationTimestamp: ts(),
+    observationActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,22 +180,23 @@ export const objSubjectMeal = defineObject({
   apiName: "SubjectMeal",
   displayName: "Subject Meal",
   pluralDisplayName: "Subject Meals",
-  description: "A meal or food event observed by Joucho for Well-Becoming signal derivation. Meals are advisory subjects, not governance targets.",
-  primaryKeyPropertyApiName: "mealId",
-  titlePropertyApiName: "mealId",
+  description: "A registered meal or food service event under observation by Joucho for Well-Becoming signal derivation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    mealId: str(),
+    entityId: str(),
     mealName: str(),
-    cuisineType: str(),
-    servingCount: int(),
-    isSeasonal: bool(),
-    servedAt: ts(),
-    signalId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    mealCategory: str(),
+    registrationTimestamp: ts(),
+    observationActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -158,22 +206,49 @@ export const objSubjectProduct = defineObject({
   apiName: "SubjectProduct",
   displayName: "Subject Product",
   pluralDisplayName: "Subject Products",
-  description: "A product or good observed by Joucho for Well-Becoming signal derivation. Products are advisory subjects within the Tamaki organism.",
-  primaryKeyPropertyApiName: "productId",
-  titlePropertyApiName: "productId",
+  description: "A registered product or service under observation by Joucho for Well-Becoming signal derivation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    productId: str(),
+    entityId: str(),
     productName: str(),
     productCategory: str(),
-    unitPrice: dbl(),
-    isPerishable: bool(),
-    lastObservedAt: ts(),
-    signalId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    registrationTimestamp: ts(),
+    observationActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objWellBeingSignal = defineObject({
+  apiName: "WellBeingSignal",
+  displayName: "Well-Becoming Signal",
+  pluralDisplayName: "Well-Becoming Signals",
+  description: "An advisory Well-Becoming observation derived by Joucho about a subject entity; never constitutes a score of a person or an access/benefit decision.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    signalScore: dbl(),
+    signalTimestamp: ts(),
+    reviewStatus: str(),
+    isAdvisoryOnly: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -183,176 +258,218 @@ export const objTamakiGovernanceBoundary = defineObject({
   apiName: "TamakiGovernanceBoundary",
   displayName: "Tamaki Governance Boundary",
   pluralDisplayName: "Tamaki Governance Boundarys",
-  description: "A governance boundary enforced by the Tamaki organism to ensure Joucho signals remain reviewable evidence and never become scores of persons, adherent ranks, or access/benefit deci",
-  primaryKeyPropertyApiName: "boundaryId",
-  titlePropertyApiName: "boundaryId",
+  description: "A governance boundary record enforcing that Joucho signals remain reviewable evidence and never become authority decisions.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    boundaryId: str(),
-    boundaryName: str(),
+    entityId: str(),
     boundaryType: str(),
-    isEnforced: bool(),
-    enforcedSince: ts(),
-    signalId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    enforcementTimestamp: ts(),
+    statusLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objJouchoActorIdentity = defineObject({
-  apiName: "JouchoActorIdentity",
-  displayName: "Joucho Actor Identity",
-  pluralDisplayName: "Joucho Actor Identitys",
-  description: "The stable actor identity record for Joucho, anchored to its DID. Joucho is a signal-producing organ, not an independent adjudicator or authority.",
-  primaryKeyPropertyApiName: "actorId",
-  titlePropertyApiName: "actorId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    actorId: str(),
-    actorRole: str(),
-    isAdjudicator: bool(),
-    registeredAt: ts(),
-    contractVersion: str(),
-    signalId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkObservedAtPlace = defineLink({
-  apiName: "observedAtPlace",
+export const linkSubjectPlaceSignal = defineLink({
+  apiName: "subjectPlaceSignal",
   one: {
-    object: objWellBeingSignal,
-    metadata: {
-      apiName: "signalsAboutPlace",
-      displayName: "signalsAboutPlace",
-      pluralDisplayName: "signalsAboutPlace",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objSubjectPlace,
     metadata: {
-      apiName: "placesObserved",
-      displayName: "placesObserved",
-      pluralDisplayName: "placesObserved",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "signalId",
-});
-
-export const linkObservedAtMeal = defineLink({
-  apiName: "observedAtMeal",
-  one: {
-    object: objWellBeingSignal,
-    metadata: {
-      apiName: "signalsAboutMeal",
-      displayName: "signalsAboutMeal",
-      pluralDisplayName: "signalsAboutMeal",
+      apiName: "derivedSignals",
+      displayName: "derivedSignals",
+      pluralDisplayName: "derivedSignals",
       visibility: "NORMAL",
     },
   },
   toMany: {
+    object: objWellBeingSignal,
+    metadata: {
+      apiName: "observedPlace",
+      displayName: "observedPlace",
+      pluralDisplayName: "observedPlace",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSubjectMealSignal = defineLink({
+  apiName: "subjectMealSignal",
+  one: {
     object: objSubjectMeal,
     metadata: {
-      apiName: "mealsObserved",
-      displayName: "mealsObserved",
-      pluralDisplayName: "mealsObserved",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "signalId",
-});
-
-export const linkObservedAtProduct = defineLink({
-  apiName: "observedAtProduct",
-  one: {
-    object: objWellBeingSignal,
-    metadata: {
-      apiName: "signalsAboutProduct",
-      displayName: "signalsAboutProduct",
-      pluralDisplayName: "signalsAboutProduct",
+      apiName: "derivedSignals",
+      displayName: "derivedSignals",
+      pluralDisplayName: "derivedSignals",
       visibility: "NORMAL",
     },
   },
   toMany: {
+    object: objWellBeingSignal,
+    metadata: {
+      apiName: "observedMeal",
+      displayName: "observedMeal",
+      pluralDisplayName: "observedMeal",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSubjectProductSignal = defineLink({
+  apiName: "subjectProductSignal",
+  one: {
     object: objSubjectProduct,
     metadata: {
-      apiName: "productsObserved",
-      displayName: "productsObserved",
-      pluralDisplayName: "productsObserved",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "signalId",
-});
-
-export const linkGovernedByBoundary = defineLink({
-  apiName: "governedByBoundary",
-  one: {
-    object: objWellBeingSignal,
-    metadata: {
-      apiName: "signalsGovernedBy",
-      displayName: "signalsGovernedBy",
-      pluralDisplayName: "signalsGovernedBy",
+      apiName: "derivedSignals",
+      displayName: "derivedSignals",
+      pluralDisplayName: "derivedSignals",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objTamakiGovernanceBoundary,
+    object: objWellBeingSignal,
     metadata: {
-      apiName: "boundariesGoverning",
-      displayName: "boundariesGoverning",
-      pluralDisplayName: "boundariesGoverning",
+      apiName: "observedProduct",
+      displayName: "observedProduct",
+      pluralDisplayName: "observedProduct",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "signalId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkIssuedByActor = defineLink({
-  apiName: "issuedByActor",
+export const linkActorIdentitySignal = defineLink({
+  apiName: "actorIdentitySignal",
   one: {
+    object: objJouchoActorIdentity,
+    metadata: {
+      apiName: "producedSignals",
+      displayName: "producedSignals",
+      pluralDisplayName: "producedSignals",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objWellBeingSignal,
     metadata: {
-      apiName: "signalsIssuedBy",
-      displayName: "signalsIssuedBy",
-      pluralDisplayName: "signalsIssuedBy",
+      apiName: "producingActor",
+      displayName: "producingActor",
+      pluralDisplayName: "producingActor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkGovernanceBoundarySignal = defineLink({
+  apiName: "governanceBoundarySignal",
+  one: {
+    object: objTamakiGovernanceBoundary,
+    metadata: {
+      apiName: "governedSignals",
+      displayName: "governedSignals",
+      pluralDisplayName: "governedSignals",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objWellBeingSignal,
+    metadata: {
+      apiName: "governingBoundary",
+      displayName: "governingBoundary",
+      pluralDisplayName: "governingBoundary",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "jouchoWellBecomingSignalsToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "jouchoWellBecomingSignalsGovernedRecords",
+      displayName: "jouchoWellBecomingSignalsGovernedRecords",
+      pluralDisplayName: "jouchoWellBecomingSignalsGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objJouchoActorIdentity,
     metadata: {
-      apiName: "actorIdentity",
-      displayName: "actorIdentity",
-      pluralDisplayName: "actorIdentity",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "signalId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "jouchoWellBecomingSignalsToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "jouchoWellBecomingSignalsDomainItems",
+      displayName: "jouchoWellBecomingSignalsDomainItems",
+      pluralDisplayName: "jouchoWellBecomingSignalsDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objJouchoActorIdentity,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRegisterSubjectPlace = defineCreateObjectAction({
+  objectType: objSubjectPlace,
+  apiName: "register-subject-place",
+  displayName: "Register Subject Place",
+  description: "Registers a new place for Well-Becoming signal observation by Joucho.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    placeName: reqStr(),
+    placeCategory: reqStr(),
+    registrationTimestamp: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
 });
 
 export const actionDeriveWellBecomingSignal = defineCreateObjectAction({
   objectType: objWellBeingSignal,
   apiName: "derive-well-becoming-signal",
   displayName: "Derive Well-Becoming Signal",
-  description: "Creates a new advisory Well-Becoming signal about a subject place, meal, product, or service. The signal is reviewable evidence and must never become a score of a person or a gover",
+  description: "Derives an advisory Well-Becoming observation signal about a subject entity.",
   status: "active",
   parameterConfiguration: {
-    signalId: reqStr(),
-    signalCategory: reqStr(),
-    observationText: reqStr(),
-    confidenceLevel: reqDbl(),
+    entityId: reqStr(),
+    signalScore: reqDbl(),
+    signalTimestamp: reqTs(),
+    reviewStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -365,32 +482,13 @@ export const actionFlagSignalForReview = defineCreateObjectAction({
   objectType: objWellBeingSignal,
   apiName: "flag-signal-for-review",
   displayName: "Flag Signal for Review",
-  description: "Marks an existing Well-Becoming signal as requiring human review before any downstream consideration, reinforcing the reviewable-evidence invariant.",
+  description: "Flags a derived signal for human review before any downstream consideration.",
   status: "active",
   parameterConfiguration: {
-    signalId: reqStr(),
-    signalCategory: reqStr(),
-    observationText: reqStr(),
-    confidenceLevel: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterSubjectPlace = defineCreateObjectAction({
-  objectType: objSubjectPlace,
-  apiName: "register-subject-place",
-  displayName: "Register Subject Place",
-  description: "Registers a new place as an observable subject for Joucho Well-Becoming signal derivation.",
-  status: "active",
-  parameterConfiguration: {
-    placeId: reqStr(),
-    placeName: reqStr(),
-    placeType: reqStr(),
-    latitude: reqDbl(),
+    entityId: reqStr(),
+    signalScore: reqDbl(),
+    signalTimestamp: reqTs(),
+    reviewStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -403,13 +501,13 @@ export const actionEnforceGovernanceBoundary = defineCreateObjectAction({
   objectType: objTamakiGovernanceBoundary,
   apiName: "enforce-governance-boundary",
   displayName: "Enforce Governance Boundary",
-  description: "Activates or updates enforcement of a Tamaki governance boundary to prevent signal misuse as scores of persons, adherent ranks, or access/benefit decisions.",
+  description: "Applies or updates a governance boundary enforcement on derived signals.",
   status: "active",
   parameterConfiguration: {
-    boundaryId: reqStr(),
-    boundaryName: reqStr(),
+    entityId: reqStr(),
     boundaryType: reqStr(),
-    isEnforced: reqBool(),
+    enforcementTimestamp: reqTs(),
+    statusLabel: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -422,13 +520,13 @@ export const actionRenewActorIdentity = defineCreateObjectAction({
   objectType: objJouchoActorIdentity,
   apiName: "renew-actor-identity",
   displayName: "Renew Actor Identity",
-  description: "Renews or updates the stable DID-based actor identity record for Joucho, confirming continued signal-producing role within the Tamaki organism.",
+  description: "Renews the DID-based actor identity to maintain signal provenance validity.",
   status: "active",
   parameterConfiguration: {
-    actorId: reqStr(),
-    actorRole: reqStr(),
-    isAdjudicator: reqBool(),
-    registeredAt: reqTs(),
+    entityId: reqStr(),
+    didIdentifier: reqStr(),
+    registrationTimestamp: reqTs(),
+    renewalCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

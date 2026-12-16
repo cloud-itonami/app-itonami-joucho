@@ -17,25 +17,32 @@ import type {
 
 export namespace SubjectProduct {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPerishable'
-    | 'lastObservedAt'
+    | 'observationActive'
+    | 'ontologyVerificationState'
     | 'productCategory'
-    | 'productId'
     | 'productName'
-    | 'signalId'
-    | 'unitPrice'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly productsObserved: $SingleLinkAccessor<WellBeingSignal>;
+    readonly derivedSignals: WellBeingSignal.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,6 +58,12 @@ export namespace SubjectProduct {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -63,15 +76,15 @@ export namespace SubjectProduct {
     /**
      *   property status: active
      *
-     *   display name: 'IsPerishable'
+     *   display name: 'ObservationActive'
      */
-    readonly isPerishable: $PropType['boolean'] | undefined;
+    readonly observationActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastObservedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastObservedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +94,21 @@ export namespace SubjectProduct {
     /**
      *   property status: active
      *
-     *   display name: 'ProductId'
-     */
-    readonly productId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ProductName'
      */
     readonly productName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignalId'
+     *   display name: 'RegistrationTimestamp'
      */
-    readonly signalId: $PropType['string'] | undefined;
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitPrice'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly unitPrice: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +142,16 @@ export interface SubjectProduct extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SubjectProduct';
-  primaryKeyApiName: 'productId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SubjectProduct.ObjectSet;
     props: SubjectProduct.Props;
     linksType: SubjectProduct.Links;
     strictProps: SubjectProduct.StrictProps;
-    requiredProps: 'productId';
+    requiredProps: 'entityId';
     apiName: 'SubjectProduct';
-    description: 'A product or good observed by Joucho for Well-Becoming signal derivation. Products are advisory subjects within the Tamaki organism.';
+    description: 'A registered product or service under observation by Joucho for Well-Becoming signal derivation.';
     displayName: 'Subject Product';
     icon: {
       type: 'blueprint';
@@ -153,18 +160,24 @@ export interface SubjectProduct extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      productsObserved: $ObjectMetadata.Link<WellBeingSignal, false>;
+      derivedSignals: $ObjectMetadata.Link<WellBeingSignal, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'productId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,6 +193,12 @@ export interface SubjectProduct extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -192,15 +211,15 @@ export interface SubjectProduct extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPerishable'
+       *   display name: 'ObservationActive'
        */
-      isPerishable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      observationActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastObservedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastObservedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +229,21 @@ export interface SubjectProduct extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProductId'
-       */
-      productId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ProductName'
        */
       productName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignalId'
+       *   display name: 'RegistrationTimestamp'
        */
-      signalId: $PropertyDef<'string', 'nullable', 'single'>;
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitPrice'
+       *   display name: 'RepositoryAnchorId'
        */
-      unitPrice: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +259,7 @@ export interface SubjectProduct extends $ObjectTypeDefinition {
     };
     rid: 'ri.SubjectProduct';
     status: 'ACTIVE';
-    titleProperty: 'productId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +269,7 @@ export const SubjectProduct = {
   type: 'object',
   apiName: 'SubjectProduct',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'productId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SubjectProduct',
