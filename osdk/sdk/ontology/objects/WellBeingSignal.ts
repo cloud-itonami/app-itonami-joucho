@@ -4,8 +4,8 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SubjectPlace } from './SubjectPlace.js';
 import type { SubjectMeal } from './SubjectMeal.js';
 import type { SubjectProduct } from './SubjectProduct.js';
-import type { TamakiGovernanceBoundary } from './TamakiGovernanceBoundary.js';
 import type { JouchoActorIdentity } from './JouchoActorIdentity.js';
+import type { TamakiGovernanceBoundary } from './TamakiGovernanceBoundary.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,34 +21,36 @@ import type {
 
 export namespace WellBeingSignal {
   export type PropertyKeys =
-    | 'confidenceLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'derivedAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isReviewable'
-    | 'observationText'
-    | 'signalCategory'
-    | 'signalId'
+    | 'isAdvisoryOnly'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reviewStatus'
+    | 'signalScore'
+    | 'signalTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly signalsAboutMeal: SubjectMeal.ObjectSet;
-    readonly signalsAboutPlace: SubjectPlace.ObjectSet;
-    readonly signalsAboutProduct: SubjectProduct.ObjectSet;
-    readonly signalsGovernedBy: TamakiGovernanceBoundary.ObjectSet;
-    readonly signalsIssuedBy: JouchoActorIdentity.ObjectSet;
+    readonly governingBoundary: $SingleLinkAccessor<TamakiGovernanceBoundary>;
+    readonly observedMeal: $SingleLinkAccessor<SubjectMeal>;
+    readonly observedPlace: $SingleLinkAccessor<SubjectPlace>;
+    readonly observedProduct: $SingleLinkAccessor<SubjectProduct>;
+    readonly producingActor: $SingleLinkAccessor<JouchoActorIdentity>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceLevel: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +60,15 @@ export namespace WellBeingSignal {
     /**
      *   property status: active
      *
-     *   display name: 'DerivedAt'
-     */
-    readonly derivedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -82,27 +84,39 @@ export namespace WellBeingSignal {
     /**
      *   property status: active
      *
-     *   display name: 'IsReviewable'
+     *   display name: 'IsAdvisoryOnly'
      */
-    readonly isReviewable: $PropType['boolean'] | undefined;
+    readonly isAdvisoryOnly: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservationText'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly observationText: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignalCategory'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly signalCategory: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignalId'
+     *   display name: 'ReviewStatus'
      */
-    readonly signalId: $PropType['string'];
+    readonly reviewStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignalScore'
+     */
+    readonly signalScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignalTimestamp'
+     */
+    readonly signalTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -136,16 +150,16 @@ export interface WellBeingSignal extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'WellBeingSignal';
-  primaryKeyApiName: 'signalId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: WellBeingSignal.ObjectSet;
     props: WellBeingSignal.Props;
     linksType: WellBeingSignal.Links;
     strictProps: WellBeingSignal.StrictProps;
-    requiredProps: 'signalId';
+    requiredProps: 'entityId';
     apiName: 'WellBeingSignal';
-    description: "An advisory observation derived by Joucho about a subject's Well-Becoming experience. Signals are reviewable evidence and must never become a score of a person, an adherent rank, o";
+    description: 'An advisory Well-Becoming observation derived by Joucho about a subject entity; never constitutes a score of a person or an access/benefit decision.';
     displayName: 'Well-Becoming Signal';
     icon: {
       type: 'blueprint';
@@ -154,28 +168,28 @@ export interface WellBeingSignal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      signalsAboutMeal: $ObjectMetadata.Link<SubjectMeal, true>;
-      signalsAboutPlace: $ObjectMetadata.Link<SubjectPlace, true>;
-      signalsAboutProduct: $ObjectMetadata.Link<SubjectProduct, true>;
-      signalsGovernedBy: $ObjectMetadata.Link<TamakiGovernanceBoundary, true>;
-      signalsIssuedBy: $ObjectMetadata.Link<JouchoActorIdentity, true>;
+      governingBoundary: $ObjectMetadata.Link<TamakiGovernanceBoundary, false>;
+      observedMeal: $ObjectMetadata.Link<SubjectMeal, false>;
+      observedPlace: $ObjectMetadata.Link<SubjectPlace, false>;
+      observedProduct: $ObjectMetadata.Link<SubjectProduct, false>;
+      producingActor: $ObjectMetadata.Link<JouchoActorIdentity, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'signalId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceLevel: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,15 +199,15 @@ export interface WellBeingSignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DerivedAt'
-       */
-      derivedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,27 +223,39 @@ export interface WellBeingSignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReviewable'
+       *   display name: 'IsAdvisoryOnly'
        */
-      isReviewable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isAdvisoryOnly: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservationText'
+       *   display name: 'OntologyVerificationState'
        */
-      observationText: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignalCategory'
+       *   display name: 'RepositoryAnchorId'
        */
-      signalCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignalId'
+       *   display name: 'ReviewStatus'
        */
-      signalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignalScore'
+       */
+      signalScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignalTimestamp'
+       */
+      signalTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -245,7 +271,7 @@ export interface WellBeingSignal extends $ObjectTypeDefinition {
     };
     rid: 'ri.WellBeingSignal';
     status: 'ACTIVE';
-    titleProperty: 'signalId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -255,7 +281,7 @@ export const WellBeingSignal = {
   type: 'object',
   apiName: 'WellBeingSignal',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'signalId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.WellBeingSignal',

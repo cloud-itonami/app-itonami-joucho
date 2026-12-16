@@ -17,42 +17,37 @@ import type {
 
 export namespace TamakiGovernanceBoundary {
   export type PropertyKeys =
-    | 'boundaryId'
-    | 'boundaryName'
     | 'boundaryType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'enforcedSince'
+    | 'enforcementTimestamp'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEnforced'
-    | 'signalId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly boundariesGoverning: $SingleLinkAccessor<WellBeingSignal>;
+    readonly governedSignals: WellBeingSignal.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BoundaryId'
-     */
-    readonly boundaryId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'BoundaryName'
-     */
-    readonly boundaryName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'BoundaryType'
      */
     readonly boundaryType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +63,15 @@ export namespace TamakiGovernanceBoundary {
     /**
      *   property status: active
      *
-     *   display name: 'EnforcedSince'
+     *   display name: 'EnforcementTimestamp'
      */
-    readonly enforcedSince: $PropType['timestamp'] | undefined;
+    readonly enforcementTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -86,15 +87,21 @@ export namespace TamakiGovernanceBoundary {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnforced'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isEnforced: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignalId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly signalId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatusLabel'
+     */
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +135,16 @@ export interface TamakiGovernanceBoundary extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TamakiGovernanceBoundary';
-  primaryKeyApiName: 'boundaryId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TamakiGovernanceBoundary.ObjectSet;
     props: TamakiGovernanceBoundary.Props;
     linksType: TamakiGovernanceBoundary.Links;
     strictProps: TamakiGovernanceBoundary.StrictProps;
-    requiredProps: 'boundaryId';
+    requiredProps: 'entityId';
     apiName: 'TamakiGovernanceBoundary';
-    description: 'A governance boundary enforced by the Tamaki organism to ensure Joucho signals remain reviewable evidence and never become scores of persons, adherent ranks, or access/benefit deci';
+    description: 'A governance boundary record enforcing that Joucho signals remain reviewable evidence and never become authority decisions.';
     displayName: 'Tamaki Governance Boundary';
     icon: {
       type: 'blueprint';
@@ -146,36 +153,30 @@ export interface TamakiGovernanceBoundary extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      boundariesGoverning: $ObjectMetadata.Link<WellBeingSignal, false>;
+      governedSignals: $ObjectMetadata.Link<WellBeingSignal, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'boundaryId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
-      /**
-       *   property status: active
-       *
-       *   display name: 'BoundaryId'
-       */
-      boundaryId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BoundaryName'
-       */
-      boundaryName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'BoundaryType'
        */
       boundaryType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +192,15 @@ export interface TamakiGovernanceBoundary extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnforcedSince'
+       *   display name: 'EnforcementTimestamp'
        */
-      enforcedSince: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      enforcementTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +216,21 @@ export interface TamakiGovernanceBoundary extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnforced'
+       *   display name: 'OntologyVerificationState'
        */
-      isEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignalId'
+       *   display name: 'RepositoryAnchorId'
        */
-      signalId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatusLabel'
+       */
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +246,7 @@ export interface TamakiGovernanceBoundary extends $ObjectTypeDefinition {
     };
     rid: 'ri.TamakiGovernanceBoundary';
     status: 'ACTIVE';
-    titleProperty: 'boundaryId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +256,7 @@ export const TamakiGovernanceBoundary = {
   type: 'object',
   apiName: 'TamakiGovernanceBoundary',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'boundaryId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TamakiGovernanceBoundary',

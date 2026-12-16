@@ -11,22 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace enforceGovernanceBoundary {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    boundaryId: {
-      displayName: 'BoundaryId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    boundaryName: {
-      displayName: 'BoundaryName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     boundaryType: {
       displayName: 'BoundaryType';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -41,11 +35,17 @@ export namespace enforceGovernanceBoundary {
       nullable: false;
       type: 'boolean';
     };
-    enforcedSince: {
-      displayName: 'EnforcedSince';
+    enforcementTimestamp: {
+      displayName: 'EnforcementTimestamp';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,16 +59,22 @@ export namespace enforceGovernanceBoundary {
       nullable: false;
       type: 'string';
     };
-    isEnforced: {
-      displayName: 'IsEnforced';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    signalId: {
-      displayName: 'SignalId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    statusLabel: {
+      displayName: 'StatusLabel';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -86,28 +92,30 @@ export namespace enforceGovernanceBoundary {
   };
 
   /**
-   * Activates or updates enforcement of a Tamaki governance boundary to prevent signal misuse as scores of persons, adherent ranks, or access/benefit decisions.
+   * Applies or updates a governance boundary enforcement on derived signals.
    */
   export interface Params {
-    readonly boundaryId: ActionParam.PrimitiveType<'string'>;
-
-    readonly boundaryName: ActionParam.PrimitiveType<'string'>;
-
     readonly boundaryType: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly enforcedSince?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly enforcementTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEnforced: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly signalId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly statusLabel: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace enforceGovernanceBoundary {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Activates or updates enforcement of a Tamaki governance boundary to prevent signal misuse as scores of persons, adherent ranks, or access/benefit decisions.
+     * Applies or updates a governance boundary enforcement on derived signals.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: enforceGovernanceBoundary.Params,
@@ -132,29 +140,30 @@ export namespace enforceGovernanceBoundary {
 }
 
 /**
- * Activates or updates enforcement of a Tamaki governance boundary to prevent signal misuse as scores of persons, adherent ranks, or access/benefit decisions.
+ * Applies or updates a governance boundary enforcement on derived signals.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} boundaryId
- * @param {ActionParam.PrimitiveType<"string">} boundaryName
  * @param {ActionParam.PrimitiveType<"string">} boundaryType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} [enforcedSince]
+ * @param {ActionParam.PrimitiveType<"timestamp">} enforcementTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isEnforced
- * @param {ActionParam.PrimitiveType<"string">} [signalId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} statusLabel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface enforceGovernanceBoundary extends ActionDefinition<enforceGovernanceBoundary.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'enforceGovernanceBoundary';
-    description: 'Activates or updates enforcement of a Tamaki governance boundary to prevent signal misuse as scores of persons, adherent ranks, or access/benefit decisions.';
+    description: 'Applies or updates a governance boundary enforcement on derived signals.';
     displayName: 'Enforce Governance Boundary';
     modifiedEntities: {
       TamakiGovernanceBoundary: {

@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { WellBeingSignal } from './WellBeingSignal.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,42 +19,34 @@ import type {
 
 export namespace JouchoActorIdentity {
   export type PropertyKeys =
-    | 'actorId'
-    | 'actorRole'
-    | 'contractVersion'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'didIdentifier'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAdjudicator'
-    | 'registeredAt'
-    | 'signalId'
+    | 'identityActive'
+    | 'ontologyVerificationState'
+    | 'registrationTimestamp'
+    | 'renewalCount'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly actorIdentity: $SingleLinkAccessor<WellBeingSignal>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly producedSignals: WellBeingSignal.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ActorRole'
-     */
-    readonly actorRole: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ContractVersion'
-     */
-    readonly contractVersion: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,9 +56,21 @@ export namespace JouchoActorIdentity {
     /**
      *   property status: active
      *
+     *   display name: 'DidIdentifier'
+     */
+    readonly didIdentifier: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,21 +86,33 @@ export namespace JouchoActorIdentity {
     /**
      *   property status: active
      *
-     *   display name: 'IsAdjudicator'
+     *   display name: 'IdentityActive'
      */
-    readonly isAdjudicator: $PropType['boolean'] | undefined;
+    readonly identityActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignalId'
+     *   display name: 'RegistrationTimestamp'
      */
-    readonly signalId: $PropType['string'] | undefined;
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RenewalCount'
+     */
+    readonly renewalCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +146,16 @@ export interface JouchoActorIdentity extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'JouchoActorIdentity';
-  primaryKeyApiName: 'actorId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: JouchoActorIdentity.ObjectSet;
     props: JouchoActorIdentity.Props;
     linksType: JouchoActorIdentity.Links;
     strictProps: JouchoActorIdentity.StrictProps;
-    requiredProps: 'actorId';
+    requiredProps: 'entityId';
     apiName: 'JouchoActorIdentity';
-    description: 'The stable actor identity record for Joucho, anchored to its DID. Joucho is a signal-producing organ, not an independent adjudicator or authority.';
+    description: 'Stable DID-based identity record for the Joucho actor within the Tamaki organism, anchoring all derived signal provenance.';
     displayName: 'Joucho Actor Identity';
     icon: {
       type: 'blueprint';
@@ -146,36 +164,26 @@ export interface JouchoActorIdentity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      actorIdentity: $ObjectMetadata.Link<WellBeingSignal, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      producedSignals: $ObjectMetadata.Link<WellBeingSignal, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'actorId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorId'
+       *   display name: 'CanonicalTargetId'
        */
-      actorId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ActorRole'
-       */
-      actorRole: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ContractVersion'
-       */
-      contractVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,9 +193,21 @@ export interface JouchoActorIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DidIdentifier'
+       */
+      didIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +223,33 @@ export interface JouchoActorIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAdjudicator'
+       *   display name: 'IdentityActive'
        */
-      isAdjudicator: $PropertyDef<'boolean', 'nullable', 'single'>;
+      identityActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'OntologyVerificationState'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignalId'
+       *   display name: 'RegistrationTimestamp'
        */
-      signalId: $PropertyDef<'string', 'nullable', 'single'>;
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RenewalCount'
+       */
+      renewalCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +265,7 @@ export interface JouchoActorIdentity extends $ObjectTypeDefinition {
     };
     rid: 'ri.JouchoActorIdentity';
     status: 'ACTIVE';
-    titleProperty: 'actorId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +275,7 @@ export const JouchoActorIdentity = {
   type: 'object',
   apiName: 'JouchoActorIdentity',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'actorId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.JouchoActorIdentity',

@@ -2,7 +2,7 @@
   "actionTypes": {
     "derive-well-becoming-signal": {
       "apiName": "derive-well-becoming-signal",
-      "description": "Creates a new advisory Well-Becoming signal about a subject place, meal, product, or service. The signal is reviewable evidence and must never become a score of a person or a gover",
+      "description": "Derives an advisory Well-Becoming observation signal about a subject entity.",
       "displayName": "Derive Well-Becoming Signal",
       "operations": [
         {
@@ -11,13 +11,13 @@
         }
       ],
       "parameters": {
-        "confidenceLevel": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ConfidenceLevel",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -29,21 +29,21 @@
           "required": true,
           "typeClasses": []
         },
-        "derivedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DerivedAt",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -109,39 +109,57 @@
             }
           }
         },
-        "isReviewable": {
+        "isAdvisoryOnly": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsReviewable",
+          "displayName": "IsAdvisoryOnly",
           "required": false,
           "typeClasses": []
         },
-        "observationText": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ObservationText",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewStatus",
           "required": true,
           "typeClasses": []
         },
-        "signalCategory": {
+        "signalScore": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "SignalCategory",
+          "displayName": "SignalScore",
           "required": true,
           "typeClasses": []
         },
-        "signalId": {
+        "signalTimestamp": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "SignalId",
+          "displayName": "SignalTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -169,7 +187,7 @@
     },
     "enforce-governance-boundary": {
       "apiName": "enforce-governance-boundary",
-      "description": "Activates or updates enforcement of a Tamaki governance boundary to prevent signal misuse as scores of persons, adherent ranks, or access/benefit decisions.",
+      "description": "Applies or updates a governance boundary enforcement on derived signals.",
       "displayName": "Enforce Governance Boundary",
       "operations": [
         {
@@ -178,24 +196,6 @@
         }
       ],
       "parameters": {
-        "boundaryId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "BoundaryId",
-          "required": true,
-          "typeClasses": []
-        },
-        "boundaryName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "BoundaryName",
-          "required": true,
-          "typeClasses": []
-        },
         "boundaryType": {
           "dataType": {
             "type": "string"
@@ -203,6 +203,15 @@
           "description": "",
           "displayName": "BoundaryType",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -223,13 +232,22 @@
           "required": true,
           "typeClasses": []
         },
-        "enforcedSince": {
+        "enforcementTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "EnforcedSince",
-          "required": false,
+          "displayName": "EnforcementTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -294,22 +312,31 @@
             }
           }
         },
-        "isEnforced": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsEnforced",
-          "required": true,
-          "typeClasses": []
-        },
-        "signalId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SignalId",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statusLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatusLabel",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +363,7 @@
     },
     "flag-signal-for-review": {
       "apiName": "flag-signal-for-review",
-      "description": "Marks an existing Well-Becoming signal as requiring human review before any downstream consideration, reinforcing the reviewable-evidence invariant.",
+      "description": "Flags a derived signal for human review before any downstream consideration.",
       "displayName": "Flag Signal for Review",
       "operations": [
         {
@@ -345,13 +372,13 @@
         }
       ],
       "parameters": {
-        "confidenceLevel": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ConfidenceLevel",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -363,21 +390,21 @@
           "required": true,
           "typeClasses": []
         },
-        "derivedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DerivedAt",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -443,39 +470,57 @@
             }
           }
         },
-        "isReviewable": {
+        "isAdvisoryOnly": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsReviewable",
+          "displayName": "IsAdvisoryOnly",
           "required": false,
           "typeClasses": []
         },
-        "observationText": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ObservationText",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewStatus",
           "required": true,
           "typeClasses": []
         },
-        "signalCategory": {
+        "signalScore": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "SignalCategory",
+          "displayName": "SignalScore",
           "required": true,
           "typeClasses": []
         },
-        "signalId": {
+        "signalTimestamp": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "SignalId",
+          "displayName": "SignalTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -503,7 +548,7 @@
     },
     "register-subject-place": {
       "apiName": "register-subject-place",
-      "description": "Registers a new place as an observable subject for Joucho Well-Becoming signal derivation.",
+      "description": "Registers a new place for Well-Becoming signal observation by Joucho.",
       "displayName": "Register Subject Place",
       "operations": [
         {
@@ -512,6 +557,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -527,6 +581,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -592,39 +655,30 @@
             }
           }
         },
-        "isRegistered": {
+        "observationActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsRegistered",
+          "displayName": "ObservationActive",
           "required": false,
           "typeClasses": []
         },
-        "latitude": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "Latitude",
-          "required": true,
-          "typeClasses": []
-        },
-        "longitude": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "Longitude",
-          "required": false,
-          "typeClasses": []
-        },
-        "placeId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PlaceId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "placeCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlaceCategory",
           "required": true,
           "typeClasses": []
         },
@@ -637,21 +691,21 @@
           "required": true,
           "typeClasses": []
         },
-        "placeType": {
+        "registrationTimestamp": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "PlaceType",
+          "displayName": "RegistrationTimestamp",
           "required": true,
           "typeClasses": []
         },
-        "signalId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SignalId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -679,7 +733,7 @@
     },
     "renew-actor-identity": {
       "apiName": "renew-actor-identity",
-      "description": "Renews or updates the stable DID-based actor identity record for Joucho, confirming continued signal-producing role within the Tamaki organism.",
+      "description": "Renews the DID-based actor identity to maintain signal provenance validity.",
       "displayName": "Renew Actor Identity",
       "operations": [
         {
@@ -688,30 +742,12 @@
         }
       ],
       "parameters": {
-        "actorId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ActorId",
-          "required": true,
-          "typeClasses": []
-        },
-        "actorRole": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ActorRole",
-          "required": true,
-          "typeClasses": []
-        },
-        "contractVersion": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ContractVersion",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -724,12 +760,30 @@
           "required": true,
           "typeClasses": []
         },
+        "didIdentifier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DidIdentifier",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -795,30 +849,48 @@
             }
           }
         },
-        "isAdjudicator": {
+        "identityActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAdjudicator",
-          "required": true,
+          "displayName": "IdentityActive",
+          "required": false,
           "typeClasses": []
         },
-        "registeredAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RegisteredAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "signalId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SignalId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegistrationTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "renewalCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RenewalCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -847,117 +919,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-joucho under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "JouchoActorIdentity": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -966,12 +1030,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "actorIdentity",
-          "cardinality": "ONE",
-          "displayName": "actorIdentity",
-          "foreignKeyPropertyApiName": "signalId",
-          "linkTypeRid": "ri.WellBeingSignal.issued-by-actor.JouchoActorIdentity",
+          "apiName": "producedSignals",
+          "cardinality": "MANY",
+          "displayName": "producedSignals",
+          "linkTypeRid": "ri.JouchoActorIdentity.actor-identity-signal.WellBeingSignal",
           "objectTypeApiName": "WellBeingSignal",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.joucho-well-becoming-signals-to-repository-anchor.JouchoActorIdentity",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.joucho-well-becoming-signals-to-canonical-parent.JouchoActorIdentity",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -979,7 +1060,7 @@
         "aliases": [],
         "apiName": "JouchoActorIdentity",
         "datasources": [],
-        "description": "The stable actor identity record for Joucho, anchored to its DID. Joucho is a signal-producing organ, not an independent adjudicator or authority.",
+        "description": "Stable DID-based identity record for the Joucho actor within the Tamaki organism, anchoring all derived signal provenance.",
         "displayName": "Joucho Actor Identity",
         "icon": {
           "color": "#2D72D2",
@@ -987,38 +1068,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "actorId",
+        "primaryKey": "entityId",
         "properties": {
-          "actorId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorId",
-            "rid": "ri.JouchoActorIdentity.actorId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "actorRole": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ActorRole",
-            "rid": "ri.JouchoActorIdentity.actorRole",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "contractVersion": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ContractVersion",
-            "rid": "ri.JouchoActorIdentity.contractVersion",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.JouchoActorIdentity.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1037,12 +1094,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "didIdentifier": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DidIdentifier",
+            "rid": "ri.JouchoActorIdentity.didIdentifier",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.JouchoActorIdentity.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.JouchoActorIdentity.entityId",
             "status": {
               "type": "active"
             },
@@ -1073,36 +1154,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAdjudicator": {
+          "identityActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAdjudicator",
-            "rid": "ri.JouchoActorIdentity.isAdjudicator",
+            "displayName": "IdentityActive",
+            "rid": "ri.JouchoActorIdentity.identityActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registeredAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "RegisteredAt",
-            "rid": "ri.JouchoActorIdentity.registeredAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "signalId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SignalId",
-            "rid": "ri.JouchoActorIdentity.signalId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.JouchoActorIdentity.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.JouchoActorIdentity.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "renewalCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RenewalCount",
+            "rid": "ri.JouchoActorIdentity.renewalCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.JouchoActorIdentity.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1136,14 +1241,14 @@
         },
         "rid": "ri.JouchoActorIdentity",
         "status": "ACTIVE",
-        "titleProperty": "actorId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SubjectMeal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1152,11 +1257,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "mealsObserved",
-          "cardinality": "ONE",
-          "displayName": "mealsObserved",
-          "foreignKeyPropertyApiName": "signalId",
-          "linkTypeRid": "ri.WellBeingSignal.observed-at-meal.SubjectMeal",
+          "apiName": "derivedSignals",
+          "cardinality": "MANY",
+          "displayName": "derivedSignals",
+          "linkTypeRid": "ri.SubjectMeal.subject-meal-signal.WellBeingSignal",
           "objectTypeApiName": "WellBeingSignal",
           "status": "ACTIVE"
         }
@@ -1165,7 +1269,7 @@
         "aliases": [],
         "apiName": "SubjectMeal",
         "datasources": [],
-        "description": "A meal or food event observed by Joucho for Well-Becoming signal derivation. Meals are advisory subjects, not governance targets.",
+        "description": "A registered meal or food service event under observation by Joucho for Well-Becoming signal derivation.",
         "displayName": "Subject Meal",
         "icon": {
           "color": "#2D72D2",
@@ -1173,8 +1277,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "mealId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SubjectMeal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1187,24 +1303,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cuisineType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CuisineType",
-            "rid": "ri.SubjectMeal.cuisineType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SubjectMeal.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SubjectMeal.entityId",
             "status": {
               "type": "active"
             },
@@ -1235,24 +1351,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSeasonal": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsSeasonal",
-            "rid": "ri.SubjectMeal.isSeasonal",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "mealId": {
+          "mealCategory": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MealId",
-            "rid": "ri.SubjectMeal.mealId",
+            "displayName": "MealCategory",
+            "rid": "ri.SubjectMeal.mealCategory",
             "status": {
               "type": "active"
             },
@@ -1271,36 +1375,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "servedAt": {
+          "observationActive": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "ServedAt",
-            "rid": "ri.SubjectMeal.servedAt",
+            "displayName": "ObservationActive",
+            "rid": "ri.SubjectMeal.observationActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "servingCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ServingCount",
-            "rid": "ri.SubjectMeal.servingCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "signalId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SignalId",
-            "rid": "ri.SubjectMeal.signalId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SubjectMeal.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.SubjectMeal.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SubjectMeal.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1334,14 +1450,14 @@
         },
         "rid": "ri.SubjectMeal",
         "status": "ACTIVE",
-        "titleProperty": "mealId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SubjectPlace": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1350,11 +1466,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "placesObserved",
-          "cardinality": "ONE",
-          "displayName": "placesObserved",
-          "foreignKeyPropertyApiName": "signalId",
-          "linkTypeRid": "ri.WellBeingSignal.observed-at-place.SubjectPlace",
+          "apiName": "derivedSignals",
+          "cardinality": "MANY",
+          "displayName": "derivedSignals",
+          "linkTypeRid": "ri.SubjectPlace.subject-place-signal.WellBeingSignal",
           "objectTypeApiName": "WellBeingSignal",
           "status": "ACTIVE"
         }
@@ -1363,7 +1478,7 @@
         "aliases": [],
         "apiName": "SubjectPlace",
         "datasources": [],
-        "description": "A geographic or built location that serves as the subject of a Well-Becoming signal. Places are observed, never adjudicated by Joucho.",
+        "description": "A registered place (building, venue, or geographic location) under observation by Joucho for Well-Becoming signal derivation.",
         "displayName": "Subject Place",
         "icon": {
           "color": "#2D72D2",
@@ -1371,8 +1486,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "placeId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SubjectPlace.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1391,6 +1518,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SubjectPlace.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SubjectPlace.entityId",
             "status": {
               "type": "active"
             },
@@ -1421,48 +1560,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRegistered": {
+          "observationActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsRegistered",
-            "rid": "ri.SubjectPlace.isRegistered",
+            "displayName": "ObservationActive",
+            "rid": "ri.SubjectPlace.observationActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "latitude": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "Latitude",
-            "rid": "ri.SubjectPlace.latitude",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "longitude": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "Longitude",
-            "rid": "ri.SubjectPlace.longitude",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "placeId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PlaceId",
-            "rid": "ri.SubjectPlace.placeId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SubjectPlace.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "placeCategory": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PlaceCategory",
+            "rid": "ri.SubjectPlace.placeCategory",
             "status": {
               "type": "active"
             },
@@ -1481,24 +1608,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "placeType": {
+          "registrationTimestamp": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "PlaceType",
-            "rid": "ri.SubjectPlace.placeType",
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.SubjectPlace.registrationTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signalId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SignalId",
-            "rid": "ri.SubjectPlace.signalId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SubjectPlace.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1532,14 +1659,14 @@
         },
         "rid": "ri.SubjectPlace",
         "status": "ACTIVE",
-        "titleProperty": "placeId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SubjectProduct": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1548,11 +1675,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "productsObserved",
-          "cardinality": "ONE",
-          "displayName": "productsObserved",
-          "foreignKeyPropertyApiName": "signalId",
-          "linkTypeRid": "ri.WellBeingSignal.observed-at-product.SubjectProduct",
+          "apiName": "derivedSignals",
+          "cardinality": "MANY",
+          "displayName": "derivedSignals",
+          "linkTypeRid": "ri.SubjectProduct.subject-product-signal.WellBeingSignal",
           "objectTypeApiName": "WellBeingSignal",
           "status": "ACTIVE"
         }
@@ -1561,7 +1687,7 @@
         "aliases": [],
         "apiName": "SubjectProduct",
         "datasources": [],
-        "description": "A product or good observed by Joucho for Well-Becoming signal derivation. Products are advisory subjects within the Tamaki organism.",
+        "description": "A registered product or service under observation by Joucho for Well-Becoming signal derivation.",
         "displayName": "Subject Product",
         "icon": {
           "color": "#2D72D2",
@@ -1569,8 +1695,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "productId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SubjectProduct.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1589,6 +1727,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SubjectProduct.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SubjectProduct.entityId",
             "status": {
               "type": "active"
             },
@@ -1619,24 +1769,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPerishable": {
+          "observationActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPerishable",
-            "rid": "ri.SubjectProduct.isPerishable",
+            "displayName": "ObservationActive",
+            "rid": "ri.SubjectProduct.observationActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastObservedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastObservedAt",
-            "rid": "ri.SubjectProduct.lastObservedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SubjectProduct.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1655,18 +1805,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "productId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ProductId",
-            "rid": "ri.SubjectProduct.productId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "productName": {
             "dataType": {
               "type": "string"
@@ -1679,24 +1817,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signalId": {
+          "registrationTimestamp": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "SignalId",
-            "rid": "ri.SubjectProduct.signalId",
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.SubjectProduct.registrationTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "unitPrice": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "UnitPrice",
-            "rid": "ri.SubjectProduct.unitPrice",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SubjectProduct.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1730,14 +1868,14 @@
         },
         "rid": "ri.SubjectProduct",
         "status": "ACTIVE",
-        "titleProperty": "productId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TamakiGovernanceBoundary": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1746,11 +1884,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "boundariesGoverning",
-          "cardinality": "ONE",
-          "displayName": "boundariesGoverning",
-          "foreignKeyPropertyApiName": "signalId",
-          "linkTypeRid": "ri.WellBeingSignal.governed-by-boundary.TamakiGovernanceBoundary",
+          "apiName": "governedSignals",
+          "cardinality": "MANY",
+          "displayName": "governedSignals",
+          "linkTypeRid": "ri.TamakiGovernanceBoundary.governance-boundary-signal.WellBeingSignal",
           "objectTypeApiName": "WellBeingSignal",
           "status": "ACTIVE"
         }
@@ -1759,7 +1896,7 @@
         "aliases": [],
         "apiName": "TamakiGovernanceBoundary",
         "datasources": [],
-        "description": "A governance boundary enforced by the Tamaki organism to ensure Joucho signals remain reviewable evidence and never become scores of persons, adherent ranks, or access/benefit deci",
+        "description": "A governance boundary record enforcing that Joucho signals remain reviewable evidence and never become authority decisions.",
         "displayName": "Tamaki Governance Boundary",
         "icon": {
           "color": "#2D72D2",
@@ -1767,38 +1904,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "boundaryId",
+        "primaryKey": "entityId",
         "properties": {
-          "boundaryId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "BoundaryId",
-            "rid": "ri.TamakiGovernanceBoundary.boundaryId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "boundaryName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "BoundaryName",
-            "rid": "ri.TamakiGovernanceBoundary.boundaryName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "boundaryType": {
             "dataType": {
               "type": "string"
             },
             "displayName": "BoundaryType",
             "rid": "ri.TamakiGovernanceBoundary.boundaryType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TamakiGovernanceBoundary.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1829,12 +1954,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "enforcedSince": {
+          "enforcementTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "EnforcedSince",
-            "rid": "ri.TamakiGovernanceBoundary.enforcedSince",
+            "displayName": "EnforcementTimestamp",
+            "rid": "ri.TamakiGovernanceBoundary.enforcementTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.TamakiGovernanceBoundary.entityId",
             "status": {
               "type": "active"
             },
@@ -1865,24 +2002,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEnforced": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsEnforced",
-            "rid": "ri.TamakiGovernanceBoundary.isEnforced",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TamakiGovernanceBoundary.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signalId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SignalId",
-            "rid": "ri.TamakiGovernanceBoundary.signalId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TamakiGovernanceBoundary.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatusLabel",
+            "rid": "ri.TamakiGovernanceBoundary.statusLabel",
             "status": {
               "type": "active"
             },
@@ -1916,14 +2065,14 @@
         },
         "rid": "ri.TamakiGovernanceBoundary",
         "status": "ACTIVE",
-        "titleProperty": "boundaryId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "WellBeingSignal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1932,43 +2081,48 @@
       },
       "linkTypes": [
         {
-          "apiName": "signalsAboutPlace",
-          "cardinality": "MANY",
-          "displayName": "signalsAboutPlace",
-          "linkTypeRid": "ri.WellBeingSignal.observed-at-place.SubjectPlace",
+          "apiName": "observedPlace",
+          "cardinality": "ONE",
+          "displayName": "observedPlace",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SubjectPlace.subject-place-signal.WellBeingSignal",
           "objectTypeApiName": "SubjectPlace",
           "status": "ACTIVE"
         },
         {
-          "apiName": "signalsAboutMeal",
-          "cardinality": "MANY",
-          "displayName": "signalsAboutMeal",
-          "linkTypeRid": "ri.WellBeingSignal.observed-at-meal.SubjectMeal",
+          "apiName": "observedMeal",
+          "cardinality": "ONE",
+          "displayName": "observedMeal",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SubjectMeal.subject-meal-signal.WellBeingSignal",
           "objectTypeApiName": "SubjectMeal",
           "status": "ACTIVE"
         },
         {
-          "apiName": "signalsAboutProduct",
-          "cardinality": "MANY",
-          "displayName": "signalsAboutProduct",
-          "linkTypeRid": "ri.WellBeingSignal.observed-at-product.SubjectProduct",
+          "apiName": "observedProduct",
+          "cardinality": "ONE",
+          "displayName": "observedProduct",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SubjectProduct.subject-product-signal.WellBeingSignal",
           "objectTypeApiName": "SubjectProduct",
           "status": "ACTIVE"
         },
         {
-          "apiName": "signalsGovernedBy",
-          "cardinality": "MANY",
-          "displayName": "signalsGovernedBy",
-          "linkTypeRid": "ri.WellBeingSignal.governed-by-boundary.TamakiGovernanceBoundary",
-          "objectTypeApiName": "TamakiGovernanceBoundary",
+          "apiName": "producingActor",
+          "cardinality": "ONE",
+          "displayName": "producingActor",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.JouchoActorIdentity.actor-identity-signal.WellBeingSignal",
+          "objectTypeApiName": "JouchoActorIdentity",
           "status": "ACTIVE"
         },
         {
-          "apiName": "signalsIssuedBy",
-          "cardinality": "MANY",
-          "displayName": "signalsIssuedBy",
-          "linkTypeRid": "ri.WellBeingSignal.issued-by-actor.JouchoActorIdentity",
-          "objectTypeApiName": "JouchoActorIdentity",
+          "apiName": "governingBoundary",
+          "cardinality": "ONE",
+          "displayName": "governingBoundary",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TamakiGovernanceBoundary.governance-boundary-signal.WellBeingSignal",
+          "objectTypeApiName": "TamakiGovernanceBoundary",
           "status": "ACTIVE"
         }
       ],
@@ -1976,7 +2130,7 @@
         "aliases": [],
         "apiName": "WellBeingSignal",
         "datasources": [],
-        "description": "An advisory observation derived by Joucho about a subject's Well-Becoming experience. Signals are reviewable evidence and must never become a score of a person, an adherent rank, o",
+        "description": "An advisory Well-Becoming observation derived by Joucho about a subject entity; never constitutes a score of a person or an access/benefit decision.",
         "displayName": "Well-Becoming Signal",
         "icon": {
           "color": "#2D72D2",
@@ -1984,14 +2138,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "signalId",
+        "primaryKey": "entityId",
         "properties": {
-          "confidenceLevel": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ConfidenceLevel",
-            "rid": "ri.WellBeingSignal.confidenceLevel",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WellBeingSignal.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2010,24 +2164,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "derivedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DerivedAt",
-            "rid": "ri.WellBeingSignal.derivedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.WellBeingSignal.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.WellBeingSignal.entityId",
             "status": {
               "type": "active"
             },
@@ -2058,48 +2212,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isReviewable": {
+          "isAdvisoryOnly": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsReviewable",
-            "rid": "ri.WellBeingSignal.isReviewable",
+            "displayName": "IsAdvisoryOnly",
+            "rid": "ri.WellBeingSignal.isAdvisoryOnly",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observationText": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ObservationText",
-            "rid": "ri.WellBeingSignal.observationText",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WellBeingSignal.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signalCategory": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SignalCategory",
-            "rid": "ri.WellBeingSignal.signalCategory",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WellBeingSignal.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signalId": {
+          "reviewStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SignalId",
-            "rid": "ri.WellBeingSignal.signalId",
+            "displayName": "ReviewStatus",
+            "rid": "ri.WellBeingSignal.reviewStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signalScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SignalScore",
+            "rid": "ri.WellBeingSignal.signalScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signalTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SignalTimestamp",
+            "rid": "ri.WellBeingSignal.signalTimestamp",
             "status": {
               "type": "active"
             },
@@ -2133,57 +2311,179 @@
         },
         "rid": "ri.WellBeingSignal",
         "status": "ACTIVE",
-        "titleProperty": "signalId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "jouchoWellBecomingSignalsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "jouchoWellBecomingSignalsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.joucho-well-becoming-signals-to-repository-anchor.JouchoActorIdentity",
+          "objectTypeApiName": "JouchoActorIdentity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "jouchoWellBecomingSignalsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "jouchoWellBecomingSignalsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.joucho-well-becoming-signals-to-canonical-parent.JouchoActorIdentity",
+          "objectTypeApiName": "JouchoActorIdentity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiJoucho",
-    "description": "Ontology for Joucho, a signal-producing organ of the Tamaki artificial organism that derives advisory Well-Becoming observations about places, meals, products, buildings, and services without ever bec",
+    "description": "Governed ontology for Joucho, a signal-producing organ of the Tamaki artificial organism that derives advisory Well-Becoming observations about places, meals, products, and services while enforcing st",
     "displayName": "Joucho Well-Becoming Signal Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-joucho-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -17,25 +17,32 @@ import type {
 
 export namespace SubjectPlace {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRegistered'
-    | 'latitude'
-    | 'longitude'
-    | 'placeId'
+    | 'observationActive'
+    | 'ontologyVerificationState'
+    | 'placeCategory'
     | 'placeName'
-    | 'placeType'
-    | 'signalId'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly placesObserved: $SingleLinkAccessor<WellBeingSignal>;
+    readonly derivedSignals: WellBeingSignal.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,6 +58,12 @@ export namespace SubjectPlace {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -63,27 +76,21 @@ export namespace SubjectPlace {
     /**
      *   property status: active
      *
-     *   display name: 'IsRegistered'
+     *   display name: 'ObservationActive'
      */
-    readonly isRegistered: $PropType['boolean'] | undefined;
+    readonly observationActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Latitude'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly latitude: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Longitude'
+     *   display name: 'PlaceCategory'
      */
-    readonly longitude: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PlaceId'
-     */
-    readonly placeId: $PropType['string'];
+    readonly placeCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,15 +100,15 @@ export namespace SubjectPlace {
     /**
      *   property status: active
      *
-     *   display name: 'PlaceType'
+     *   display name: 'RegistrationTimestamp'
      */
-    readonly placeType: $PropType['string'] | undefined;
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignalId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly signalId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +142,16 @@ export interface SubjectPlace extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SubjectPlace';
-  primaryKeyApiName: 'placeId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SubjectPlace.ObjectSet;
     props: SubjectPlace.Props;
     linksType: SubjectPlace.Links;
     strictProps: SubjectPlace.StrictProps;
-    requiredProps: 'placeId';
+    requiredProps: 'entityId';
     apiName: 'SubjectPlace';
-    description: 'A geographic or built location that serves as the subject of a Well-Becoming signal. Places are observed, never adjudicated by Joucho.';
+    description: 'A registered place (building, venue, or geographic location) under observation by Joucho for Well-Becoming signal derivation.';
     displayName: 'Subject Place';
     icon: {
       type: 'blueprint';
@@ -153,18 +160,24 @@ export interface SubjectPlace extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      placesObserved: $ObjectMetadata.Link<WellBeingSignal, false>;
+      derivedSignals: $ObjectMetadata.Link<WellBeingSignal, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'placeId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,6 +193,12 @@ export interface SubjectPlace extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -192,27 +211,21 @@ export interface SubjectPlace extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRegistered'
+       *   display name: 'ObservationActive'
        */
-      isRegistered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      observationActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Latitude'
+       *   display name: 'OntologyVerificationState'
        */
-      latitude: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Longitude'
+       *   display name: 'PlaceCategory'
        */
-      longitude: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PlaceId'
-       */
-      placeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      placeCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +235,15 @@ export interface SubjectPlace extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PlaceType'
+       *   display name: 'RegistrationTimestamp'
        */
-      placeType: $PropertyDef<'string', 'nullable', 'single'>;
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignalId'
+       *   display name: 'RepositoryAnchorId'
        */
-      signalId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +259,7 @@ export interface SubjectPlace extends $ObjectTypeDefinition {
     };
     rid: 'ri.SubjectPlace';
     status: 'ACTIVE';
-    titleProperty: 'placeId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +269,7 @@ export const SubjectPlace = {
   type: 'object',
   apiName: 'SubjectPlace',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'placeId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SubjectPlace',

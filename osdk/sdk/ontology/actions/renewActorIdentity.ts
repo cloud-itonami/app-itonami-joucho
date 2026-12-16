@@ -11,20 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace renewActorIdentity {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actorId: {
-      displayName: 'ActorId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    actorRole: {
-      displayName: 'ActorRole';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    contractVersion: {
-      displayName: 'ContractVersion';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -35,11 +23,23 @@ export namespace renewActorIdentity {
       nullable: false;
       type: 'timestamp';
     };
+    didIdentifier: {
+      displayName: 'DidIdentifier';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,20 +53,32 @@ export namespace renewActorIdentity {
       nullable: false;
       type: 'string';
     };
-    isAdjudicator: {
-      displayName: 'IsAdjudicator';
+    identityActive: {
+      displayName: 'IdentityActive';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    registeredAt: {
-      displayName: 'RegisteredAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registrationTimestamp: {
+      displayName: 'RegistrationTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    signalId: {
-      displayName: 'SignalId';
+    renewalCount: {
+      displayName: 'RenewalCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,28 +98,32 @@ export namespace renewActorIdentity {
   };
 
   /**
-   * Renews or updates the stable DID-based actor identity record for Joucho, confirming continued signal-producing role within the Tamaki organism.
+   * Renews the DID-based actor identity to maintain signal provenance validity.
    */
   export interface Params {
-    readonly actorId: ActionParam.PrimitiveType<'string'>;
-
-    readonly actorRole: ActionParam.PrimitiveType<'string'>;
-
-    readonly contractVersion?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly didIdentifier: ActionParam.PrimitiveType<'string'>;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAdjudicator: ActionParam.PrimitiveType<'boolean'>;
+    readonly identityActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly registeredAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly signalId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly registrationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly renewalCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace renewActorIdentity {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Renews or updates the stable DID-based actor identity record for Joucho, confirming continued signal-producing role within the Tamaki organism.
+     * Renews the DID-based actor identity to maintain signal provenance validity.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: renewActorIdentity.Params,
@@ -132,29 +148,31 @@ export namespace renewActorIdentity {
 }
 
 /**
- * Renews or updates the stable DID-based actor identity record for Joucho, confirming continued signal-producing role within the Tamaki organism.
+ * Renews the DID-based actor identity to maintain signal provenance validity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} actorId
- * @param {ActionParam.PrimitiveType<"string">} actorRole
- * @param {ActionParam.PrimitiveType<"string">} [contractVersion]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} didIdentifier
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isAdjudicator
- * @param {ActionParam.PrimitiveType<"timestamp">} registeredAt
- * @param {ActionParam.PrimitiveType<"string">} [signalId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [identityActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registrationTimestamp
+ * @param {ActionParam.PrimitiveType<"integer">} renewalCount
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface renewActorIdentity extends ActionDefinition<renewActorIdentity.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'renewActorIdentity';
-    description: 'Renews or updates the stable DID-based actor identity record for Joucho, confirming continued signal-producing role within the Tamaki organism.';
+    description: 'Renews the DID-based actor identity to maintain signal provenance validity.';
     displayName: 'Renew Actor Identity';
     modifiedEntities: {
       JouchoActorIdentity: {
